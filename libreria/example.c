@@ -6,7 +6,7 @@
 /*   By: carmegon <carmegon@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/22 10:01:12 by carmegon          #+#    #+#             */
-/*   Updated: 2025/04/25 15:16:55 by carmegon         ###   ########.fr       */
+/*   Updated: 2025/04/27 17:26:36 by carmegon         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,9 @@
 
 int	main(void)
 {
-	char t[] = "Menuda comida de cabeza";
+	char t[11] = "Hola mundo!";
 	printf("%s\n", t);
-	ft_bzero(t, 4);
+	ft_memmove(t, t+5, 5);
 	printf("%s\n", t);
 	return (0);
 }
