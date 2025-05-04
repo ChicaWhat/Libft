@@ -6,7 +6,7 @@
 /*   By: carmegon <carmegon@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 14:52:14 by carmegon          #+#    #+#             */
-/*   Updated: 2025/04/28 12:05:31 by carmegon         ###   ########.fr       */
+/*   Updated: 2025/04/30 14:18:01 by carmegon         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,23 +15,23 @@
 void	*ft_memmove(void *dest, const void *src, size_t n)
 {
 	size_t				i;
-	const unsigned char	*aux;
-	unsigned char		*cpy;
+	const unsigned char	*src_m;
+	unsigned char		*dst_m;
 
-	aux = (const unsigned char *)src;
-	cpy = (unsigned char *)dest;
-	i = n - 1;
-	if (!aux && !cpy)
+	src_m = (const unsigned char *)src;
+	dst_m = (unsigned char *)dest;
+	i = n;
+	if (!src_m && !dst_m)
 		return (NULL);
-	if (cpy > aux)
+	if (dst_m > src_m)
 	{
 		while (i > 0)
 		{
-			cpy[i] = aux[i];
 			i--;
+			dst_m[i] = src_m[i];
 		}
 	}
 	else
-		ft_memcpy(cpy, aux, n);
+		ft_memcpy(dst_m, src_m, i);
 	return ((void *)dest);
 }
