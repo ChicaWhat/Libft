@@ -7,7 +7,10 @@ NAME = libft.a
 
 # Command to compile
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -I.
+
+# Folders where make looks for the source files
+VPATH = str mem nbr file others
 
 # Source files
 SRC = \
@@ -46,54 +49,32 @@ SRC = \
 	ft_putendl_fd.c \
 	ft_putnbr_fd.c
 
-# Source bonus files
-SRC_BONUS = ft_lstnew.c \
-			ft_lstadd_front.c \
-			ft_lstsize.c \
-			ft_lstlast.c \
-			ft_lstadd_back.c \
-			ft_lstdelone.c
-
 # Object files
 OBJ = $(SRC:%.c=%.o)
 
-# Command to create the bonus
-OBJ_BONUS = $(SRC_BONUS:%.c=%.o)
-	
 # Make libraries
 AR = ar rcs
 
 # Rule to compile all
 all: $(NAME)
 
-# Rule to compile all + the bonus
-bonus: $(OBJ) $(OBJ_BONUS)
-	@$(AR) $(NAME) $(OBJ) $(OBJ_BONUS)
-
 # Rule to create the library
 $(NAME): $(OBJ)
 	@$(AR) $(NAME) $(OBJ)
 
-# Rule to create .o files from .c to the bonus functions
-$(OBJ_BONUS): $(SRC_BONUS)
-	@$(CC) $(CFLAGS) -c $^
-
-# Create .o files from .c 
+# Create .o files from .c
 $(OBJ): $(SRC)
 	@$(CC) $(CFLAGS) -c $^
 
 # Removes every object inside the directory
 clean:
-	rm -rf $(OBJ) $(OBJ_BONUS)
+	rm -rf $(OBJ)
 
 # Removes the final files made with this makefile by force, executing clean as well
 fclean: clean
-	rm -f $(NAME) $(BONUS)
+	rm -f $(NAME)
 
 # Restarts the Makefile. Erase everything and executes again
 re: fclean all
 
-# Restarts the Makefile. Erase everything + bonus and executes again
-rebonus: fclean bonus
-
-.PHONY: all bonus clean fclean re rebonus
+.PHONY: all clean fclean re
